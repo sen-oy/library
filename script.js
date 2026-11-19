@@ -1,3 +1,13 @@
+// dom elements
+const bookShelf = document.querySelector("#book-shelf");
+const bookFormDialog = document.querySelector("#book-form-dialog");
+
+// form dom elements
+const formBookTitle = document.querySelector("#book-title");
+const formBookAuthor = document.querySelector("#book-author");
+const formBookPageCount = document.querySelector("#book-page-count");
+const formBookReadStatus = document.querySelector("#book-read-status");
+
 const myLibrary = [];
 
 function Book(title, author, numberOfPages, readStatus, id) {
