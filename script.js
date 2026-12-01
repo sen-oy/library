@@ -1,12 +1,15 @@
 // dom elements
 const bookShelf = document.querySelector("#book-shelf");
 const bookFormDialog = document.querySelector("#book-form-dialog");
+const showDialogButton = document.querySelector('#show-book-form-dialog');
 
 // form dom elements
 const formBookTitle = document.querySelector("#book-title");
 const formBookAuthor = document.querySelector("#book-author");
 const formBookPageCount = document.querySelector("#book-page-count");
 const formBookReadStatus = document.querySelector("#book-read-status");
+const formCancel = document.querySelector('#form-cancel');
+const submitForm = document.querySelector('#submit-form');
 
 const myLibrary = [];
 
@@ -41,10 +44,10 @@ function createBookCard(book) {
     let bookPageCount = document.createElement("p");
     let bookReadStatus = document.createElement("p");
 
-    bookTitle.textContent(`Title: ${book.title}`);
-    bookAuthor.textContent(`Author: ${book.author}`);
-    bookPageCount.textContent(`Page Count: ${book.numberOfPages}`);
-    bookReadStatus.textContent(`Has Been Read: ${book.readStatus}`);
+    bookTitle.textContent = `Title: ${book.title}`;
+    bookAuthor.textContent = `Author: ${book.author}`;
+    bookPageCount.textContent = `Page Count: ${book.numberOfPages}`;
+    bookReadStatus.textContent = `Has Been Read: ${book.readStatus}`;
 
     bookInfo.classList.add("book-info");
     bookInfo.append(bookTitle, bookAuthor, bookPageCount, bookReadStatus);
@@ -55,6 +58,11 @@ function createBookCard(book) {
     deleteBookButton.textContent = "Delete Book";
     toggleReadStatusButton.textContent = "Toggle Read Status";
 
+    toggleReadStatusButton.addEventListener('click', () => {
+        book.toggleReadStatus();
+        displayLibrary();
+    })
+
     bookOptions.classList.add("book-options");
     bookOptions.append(deleteBookButton, toggleReadStatusButton);
     
@@ -64,9 +72,30 @@ function createBookCard(book) {
 }
 
 function displayLibrary () {
+    bookShelf.textContent = '';
     for (let book of myLibrary) {
         let currentBook = createBookCard(book);
-        // append to the div or element where the books will be appearing => document.append(currentBook)
+        bookShelf.append(currentBook);
     }
 }
 
+// dom manipulation functions
+showDialogButton.addEventListener('click', () => {
+    bookFormDialog.showModal();
+})
+
+formCancel.addEventListener('click', () => {
+    bookFormDialog.close();
+})
+
+submitForm.addEventListener('click', (e) => {
+    e.preventDefault();
+    addBookToLibrary(
+        formBookTitle.value,
+        formBookAuthor.value,
+        formBookPageCount.value,
+        formBookReadStatus.value
+    );
+    displayLibrary();
+    bookFormDialog.close();
+})
