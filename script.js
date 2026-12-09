@@ -58,16 +58,42 @@ function createBookCard(book) {
     deleteBookButton.textContent = "Delete Book";
     toggleReadStatusButton.textContent = "Toggle Read Status";
 
-    toggleReadStatusButton.addEventListener('click', () => {
-        book.toggleReadStatus();
-        displayLibrary();
-    })
-
     bookOptions.classList.add("book-options");
     bookOptions.append(deleteBookButton, toggleReadStatusButton);
     
     bookCard.setAttribute("data-id", book.id);
     bookCard.append(bookInfo, bookOptions);
+
+    function getBookIndex () {
+        // desired id
+		let desiredId = bookCard.getAttribute("data-id");
+		  
+		// callback function
+		const isCorrectBook = (n) => {
+			if (n.id === desiredId) {
+				return true;
+			} else {
+			  return false;
+			}
+		}
+		  
+		// find index
+		let currentIndex = myLibrary.findIndex(isCorrectBook);
+        return currentIndex;
+    }
+
+    toggleReadStatusButton.addEventListener('click', () => {
+        let currentIndex = getBookIndex();
+        myLibrary[currentIndex].toggleReadStatus();
+        displayLibrary();
+    })
+
+    deleteBookButton.addEventListener('click', () => {
+		let currentIndex = getBookIndex();
+		// splice from the array
+		myLibrary.splice(currentIndex, 1)
+        displayLibrary();
+    })
     return bookCard;
 }
 
