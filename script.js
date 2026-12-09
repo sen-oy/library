@@ -47,7 +47,7 @@ function createBookCard(book) {
     bookTitle.textContent = `Title: ${book.title}`;
     bookAuthor.textContent = `Author: ${book.author}`;
     bookPageCount.textContent = `Page Count: ${book.numberOfPages}`;
-    bookReadStatus.textContent = `Has Been Read: ${book.readStatus}`;
+    bookReadStatus.textContent = `Has Been Read: ${book.readStatus ? "Yes" : "No"}`;
 
     bookInfo.classList.add("book-info");
     bookInfo.append(bookTitle, bookAuthor, bookPageCount, bookReadStatus);
@@ -107,10 +107,12 @@ function displayLibrary () {
 
 // dom manipulation functions
 showDialogButton.addEventListener('click', () => {
+    bookFormDialog.classList.add('custom-dialog');
     bookFormDialog.showModal();
 })
 
 formCancel.addEventListener('click', () => {
+    bookFormDialog.classList.remove('custom-dialog');
     bookFormDialog.close();
 })
 
@@ -123,5 +125,6 @@ submitForm.addEventListener('click', (e) => {
         formBookReadStatus.value
     );
     displayLibrary();
+    bookFormDialog.classList.remove('custom-dialog');
     bookFormDialog.close();
 })
