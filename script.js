@@ -44,7 +44,7 @@ function createBookCard(book) {
     let bookPageCount = document.createElement("p");
     let bookReadStatus = document.createElement("p");
 
-    bookTitle.textContent = `Title: ${book.title}`;
+    bookTitle.textContent = `${book.title}`;
     bookAuthor.textContent = `Author: ${book.author}`;
     bookPageCount.textContent = `Page Count: ${book.numberOfPages}`;
     bookReadStatus.textContent = `Has Been Read: ${book.readStatus ? "Yes" : "No"}`;

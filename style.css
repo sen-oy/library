@@ -1,3 +1,8 @@
+/* font imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
 /* josh comeau css reset - https://www.joshwcomeau.com/css/custom-css-reset/ */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -47,11 +52,12 @@ h1, h2, h3, h4, h5, h6 {
 /* body */
 body {
     display: grid;
-    grid-template-columns: 2fr 4fr;
+    grid-template-columns: 1fr 3fr;
     grid-template-areas: 
         "menu shelf";
     width: 100vw;
     height: 100vh;
+    font-family: 'Inter', 'Roboto', sans-serif;
 }
 
 /* menu */
@@ -61,7 +67,28 @@ body {
     flex-direction: column;
     padding-top: 10rem;
     padding-left: 3rem;
-    padding-right: 3rem;    
+    padding-right: 3rem;  
+    position: fixed;  
+    background-color: #ffc49b;
+    height: 100vh;
+    color: rgb(137 81 89);
+    gap: 1rem;
+    width: calc(100vw / 4);
+}
+
+#menu button {
+    background-color: rgba(137, 81, 89, 0.7);
+    color: white;
+    width: 100%;
+    height: 3.5rem;
+    border-style: none;
+    border-radius: 5px;
+}
+
+#menu button:hover {
+    background-color: rgba(137, 81, 89, 1.0);
+    color: white;
+    cursor: pointer;
 }
 
 /* shelf */
@@ -72,6 +99,7 @@ body {
     justify-content: space-evenly;
     padding-top: 5rem;
     gap: 4rem;
+    background-color: rgb(255 252 245);
 }
 
 #book-shelf > article {
@@ -84,12 +112,20 @@ body {
     flex-direction: column;
     justify-content: center;
     gap: 1rem;
+    background-color: #b4cccf;
+    color: #28536b;
+    border-radius: 5px;
 }
 
 #book-shelf > article > .book-options {
     display: flex;
     gap: 0.75rem;
     flex-direction: column;
+}
+
+.book-info > h3 {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.25rem;
 }
 
 /* dialog */
@@ -101,10 +137,66 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    border-style: solid;
+    border-width: 0.0025rem;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    background-color: rgba(180, 204, 207, 0.8);
+    color: #28536b;
 }
 
 dialog > form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
+
+dialog > form > div > input {
+    padding-left: 0.25rem;
+}
+
+#form-controls {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 1rem;
+}
+
+#form-controls > button, .book-options button {
+    height: 2rem;
+    border-style: none;
+    border-radius: 5px;
+}
+
+#form-controls > button {
+    width: 50%;
+}
+
+.book-options button:first-child, #form-cancel {
+    background-color: rgba(248, 131, 121, 0.7);
+    color: white;
+}
+
+.book-options button:first-child:hover, #form-cancel:hover {
+    background-color: rgba(248, 131, 121, 1.0);
+    cursor: pointer;
+}
+
+.book-options button:last-child, #submit-form {
+    background-color: rgba(40, 83, 107, 0.7);
+    color: white;
+}
+
+.book-options button:last-child:hover, #submit-form:hover {
+    background-color: rgba(40, 83, 107, 1.0);
+    cursor: pointer;
+}
+
+select#book-read-status {
+    width: 40%;
+    text-align: center;
+    padding: 0.25rem;
+    background-color: white;
+    border-style: solid;
+    border-width: thin;
+    border-radius: 5px;
 }
