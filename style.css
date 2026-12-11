@@ -141,8 +141,8 @@ body {
     border-width: 0.0025rem;
     border-radius: 5px;
     font-size: 0.85rem;
-    background-color: rgba(180, 204, 207, 0.8);
-    color: #28536b;
+    background-color: #ffc49b;
+    color: rgba(137, 81, 89, 1.0);
 }
 
 dialog > form {
