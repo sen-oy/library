@@ -30,7 +30,8 @@ function Book(title, author, numberOfPages, readStatus, id) {
 
 function addBookToLibrary(title, author, numberOfPages, readStatus) {
     let idNumber = crypto.randomUUID();
-    let currentBook = new Book(title, author, numberOfPages, readStatus, idNumber);
+    let booleanReadStatus = (readStatus == 'true') ? true : false;
+    let currentBook = new Book(title, author, numberOfPages, booleanReadStatus, idNumber);
     myLibrary.push(currentBook);
 }
 
